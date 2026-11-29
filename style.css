@@ -1,0 +1,455 @@
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+:root {
+  --blue: #3b7ded;
+  --blue-dark: #2c63c9;
+  --orange: #f5a21b;
+  --green: #5dc26a;
+  --red: #e8453c;
+  --ink: #1c1c1e;
+  --muted: #8e8e93;
+  --dot: #d4d4d8;
+  --chip: #efeff4;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 0 6rem;
+}
+
+/* Header: white bar with a thin rule, like the top of the screenshot */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 0.8rem;
+  border-bottom: 1px solid var(--dot);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--chip);
+  border-radius: 999px;
+  padding: 0.35rem 0.4rem 0.35rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.user-chip strong { color: var(--blue); font-weight: 600; }
+
+.link-btn {
+  border: none;
+  background: none;
+  color: var(--blue);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+}
+
+.link-btn:hover { background: rgba(59, 125, 237, 0.1); }
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 1.5rem;
+  padding: 0.5rem 1.25rem;
+  align-items: start;
+}
+
+.card {
+  background: #fff;
+}
+
+/* Past shopping: a grey "bought" area, like the lower half of the screenshot */
+.sidebar {
+  background: #f2f2f5;
+  border-radius: 14px;
+  padding: 1rem 1rem 0.6rem;
+}
+
+.sidebar h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--orange);
+}
+
+.trip {
+  border-bottom: 1px dotted var(--dot);
+  padding: 0.1rem 0;
+}
+
+.trip summary {
+  cursor: pointer;
+  padding: 0.6rem 0.1rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  list-style: none;
+}
+
+.trip summary::-webkit-details-marker { display: none; }
+.trip summary::before { content: "▸ "; color: var(--orange); }
+.trip[open] summary::before { content: "▾ "; }
+
+.trip .meta {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-top: 0.1rem;
+  padding-left: 0.9rem;
+}
+
+.trip ul {
+  margin: 0;
+  padding: 0 0.1rem 0.7rem 1.6rem;
+  font-size: 0.9rem;
+  color: #3a3a3c;
+}
+
+.trip li { padding: 0.15rem 0; }
+
+/* Add row */
+.add-form {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0 0.8rem;
+}
+
+.add-form input {
+  font: inherit;
+  color: var(--ink);
+  border: none;
+  background: transparent;
+  padding: 0.5rem 0;
+  border-bottom: 1px dotted #b8b8c0;
+}
+
+.add-form input::placeholder { color: var(--muted); }
+.add-form input:focus { outline: none; border-bottom: 2px solid var(--blue); }
+
+.add-form input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.1rem;
+}
+
+.add-form input[type="number"] {
+  width: 3.4rem;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.add-form button {
+  border: none;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.add-form button:hover { background: var(--blue-dark); }
+
+/* List rows: dotted dividers, circle checkboxes */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.85rem 0.2rem;
+  border-bottom: 1px dotted var(--dot);
+}
+
+.item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 2px solid #c7c7cc;
+  border-radius: 50%;
+  cursor: pointer;
+  background-color: #fff;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 70%;
+}
+
+.item input[type="checkbox"]:checked {
+  background-color: var(--green);
+  border-color: var(--green);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E");
+}
+
+.item .text {
+  flex: 1;
+  font-size: 1.05rem;
+  word-break: break-word;
+}
+
+.item.done .text {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  color: var(--muted);
+}
+
+/* Quantity: compact grey pill, like the "2 pcs" badges */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  background: var(--chip);
+  border-radius: 999px;
+  padding: 0.1rem;
+}
+
+.stepper button {
+  border: none;
+  background: none;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--blue);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.stepper button:hover { background: #fff; }
+
+.stepper span {
+  min-width: 1.6rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.delete-btn {
+  border: none;
+  background: none;
+  color: #c7c7cc;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.2rem;
+}
+
+.delete-btn:hover { color: var(--red); }
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.9rem 0.2rem 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.pill-btn {
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.55rem 1rem;
+  background: var(--chip);
+  color: var(--blue);
+}
+
+.pill-btn:hover:not(:disabled) { background: #e2e2ea; }
+.pill-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.pill-btn.primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.pill-btn.primary:hover:not(:disabled) { background: var(--blue-dark); }
+
+/* Floating add button, bottom right, as in the screenshot */
+.fab {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: 58px;
+  height: 58px;
+  border: none;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(59, 125, 237, 0.4);
+  display: grid;
+  place-items: center;
+  padding: 0 0 4px;
+}
+
+.fab:hover { background: var(--blue-dark); }
+
+/* Welcome */
+.welcome {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 340px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+.welcome-card .logo {
+  display: inline-block;
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.welcome-card h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.welcome-card p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.welcome-card input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--chip);
+  font: inherit;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.welcome-card input:focus { outline: 2px solid var(--blue); }
+
+.welcome-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.welcome-card .link-btn { color: var(--blue); }
+
+/* Category select in the add row */
+.add-form select {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px dotted #b8b8c0;
+  padding: 0.5rem 0.2rem;
+  cursor: pointer;
+}
+
+.add-form select:focus { outline: none; border-bottom: 2px solid var(--blue); }
+
+/* Category groups, each with a coloured bar like the screenshot */
+.group {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0 0 0 0.8rem;
+  border-left: 4px solid var(--c);
+}
+
+.group[data-cat="Fruits"] { --c: var(--green); }
+.group[data-cat="Dairy"] { --c: var(--blue); }
+.group[data-cat="Other"] { --c: var(--orange); }
+
+.group-title {
+  margin: 0.9rem 0 0.1rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--c);
+}
+
+.group-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .top { padding: 0.9rem 1rem 0.7rem; }
+  .layout { padding: 0.5rem 1rem; }
+}

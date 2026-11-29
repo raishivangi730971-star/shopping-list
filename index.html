@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping List 🛒</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">🛒</span>
+        <div>
+          <h1>Shopping List</h1>
+          <p id="today" class="sub"></p>
+        </div>
+      </div>
+      <div id="user-chip" class="user-chip" hidden>
+        <span>👋 <strong id="user-name"></strong></span>
+        <button type="button" id="change-user" class="link-btn">Switch</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar card">
+        <h2>🧾 Past shopping</h2>
+        <div id="history"></div>
+        <p id="no-history" class="empty">No past shopping yet. Tick what you bought and press “Done” to save it here.</p>
+      </aside>
+
+      <main class="card">
+        <form id="add-form" class="add-form">
+          <input type="text" id="item-input" placeholder="What do you need? 🥕" autocomplete="off" aria-label="Item name">
+          <select id="category-select" aria-label="Category">
+            <option>Fruits</option>
+            <option>Dairy</option>
+            <option>Other</option>
+          </select>
+          <input type="number" id="qty-input" value="1" min="1" max="999" aria-label="Quantity">
+          <button type="submit">Add</button>
+        </form>
+
+        <ul id="list" class="list"></ul>
+        <p id="empty" class="empty">Nothing on the list yet. Add your first item!</p>
+
+        <footer class="footer">
+          <span id="count"></span>
+          <button type="button" id="done-btn" class="pill-btn">Done ✅ save to past shopping</button>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <button type="button" id="fab" class="fab" aria-label="Add item">+</button>
+
+  <!-- First-run name prompt (shown once, then remembered on this device) -->
+  <div id="welcome" class="welcome" hidden>
+    <form id="welcome-form" class="welcome-card">
+      <div class="logo big" aria-hidden="true">👋</div>
+      <h2>Who's shopping?</h2>
+      <p>Enter your name once. It's remembered on this device.</p>
+      <input type="text" id="welcome-name" maxlength="40" placeholder="Your name" autocomplete="off" required>
+      <div class="welcome-actions">
+        <button type="button" id="welcome-cancel" class="link-btn" hidden>Cancel</button>
+        <button type="submit" class="pill-btn primary">Start shopping</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
